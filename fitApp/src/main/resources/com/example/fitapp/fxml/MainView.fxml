@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:id="mainContainer" alignment="TOP_CENTER" spacing="15.0" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.fitapp.controller.MainController">
+    <padding>
+        <Insets bottom="10.0" left="15.0" right="15.0" top="15.0"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT">
+        <HBox styleClass="brand-box" spacing="0" alignment="CENTER">
+            <Label text="FIT" styleClass="brand-text-main"/>
+            <Label text="APP" styleClass="brand-text-accent"/>
+        </HBox>
+    </HBox>
+
+    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+
+        <Tab text="Tracker">
+            <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+                <VBox spacing="15" style="-fx-padding: 10 5 10 5;">
+
+                    <VBox styleClass="card" alignment="CENTER">
+                        <Label style="-fx-font-weight: bold; -fx-text-fill: white;" text="DAILY CALORIE SUMMARY" />
+                        <PieChart fx:id="caloriePieChart" labelsVisible="false" legendVisible="false" maxHeight="150"/>
+                        <Label fx:id="totalCaloriesLabel" style="-fx-text-fill: #D32F2F; -fx-font-weight: bold;" text="0 / 2000 kcal" />
+                    </VBox>
+
+                    <VBox spacing="10" styleClass="card">
+                        <Label style="-fx-font-weight: bold; -fx-text-fill: white;" text="TODAY'S LOG" />
+
+                        <ListView fx:id="foodListView" prefHeight="250"/>
+
+                        <Label style="-fx-text-fill: #AAAAAA; -fx-font-size: 10px;" text="Food Details" />
+                        <HBox spacing="10">
+                            <TextField fx:id="foodNameField" promptText="Food Name" HBox.hgrow="ALWAYS"/>
+                            <TextField fx:id="caloriesField" promptText="Cal" prefWidth="60"/>
+                        </HBox>
+
+                        <Label style="-fx-text-fill: #AAAAAA; -fx-font-size: 10px;" text="Macros (Optional)" />
+                        <HBox spacing="10">
+                            <TextField fx:id="proteinField" promptText="P (g)" HBox.hgrow="ALWAYS"/>
+                            <TextField fx:id="carbsField" promptText="C (g)" HBox.hgrow="ALWAYS"/>
+                            <TextField fx:id="fatField" promptText="F (g)" HBox.hgrow="ALWAYS"/>
+                            <Button onAction="#onAddFood" text="ADD" prefWidth="80"/>
+                        </HBox>
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+        </Tab>
+
+        <Tab text="Meals">
+            <VBox spacing="15" style="-fx-padding: 20 0 0 0;">
+                <Label style="-fx-font-size: 18px; -fx-text-fill: white;" text="Suggestions Database" />
+                <ListView fx:id="suggestionsListView" styleClass="card" VBox.vgrow="ALWAYS"/>
+            </VBox>
+        </Tab>
+
+        <Tab text="Goals">
+            <VBox spacing="20" style="-fx-padding: 20 0 0 0;">
+                <VBox spacing="15" styleClass="card">
+                    <Label style="-fx-font-weight: bold; -fx-text-fill: white;" text="Daily Target" />
+                    <TextField fx:id="targetField" promptText="2000" />
+                    <Button maxWidth="Infinity" onAction="#onUpdateGoal" text="UPDATE" />
+                </VBox>
+
+                <VBox spacing="10" styleClass="card">
+                    <Label style="-fx-font-weight: bold; -fx-text-fill: white;" text="BMI Calculator" />
+                    <HBox spacing="10">
+                        <TextField fx:id="weightField" promptText="kg" HBox.hgrow="ALWAYS"/>
+                        <TextField fx:id="heightField" promptText="m" HBox.hgrow="ALWAYS"/>
+                        <Button onAction="#onCalculateBMI" text="CALC" />
+                    </HBox>
+                    <Label fx:id="bmiResultLabel" style="-fx-text-fill: #aaaaaa;" text="..." />
+                </VBox>
+
+                <VBox spacing="10" styleClass="card" style="-fx-border-color: #D32F2F; -fx-border-width: 1px;">
+                    <Label style="-fx-font-weight: bold; -fx-text-fill: #D32F2F;" text="DANGER ZONE" />
+                    <Label style="-fx-text-fill: #888; -fx-font-size: 10px;" text="This will delete all saved data." />
+                    <Button maxWidth="Infinity" onAction="#onResetData" text="RESET ALL DATA" style="-fx-background-color: transparent; -fx-border-color: #D32F2F; -fx-text-fill: #D32F2F;"/>
+                </VBox>
+            </VBox>
+        </Tab>
+
+    </TabPane>
+</VBox>
